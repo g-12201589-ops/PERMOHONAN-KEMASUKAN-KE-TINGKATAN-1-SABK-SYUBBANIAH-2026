@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borang Permohonan Tingkatan 1 - SMASy Batu Kurau</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #333;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1a242f;
+    }
+    .note {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fef6e4;
+      border-left: 6px solid #f1c40f;
+      font-size: 14px;
+    }
+    .closed {
+      color: red;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Borang Permohonan Kemasukan</h1>
+    <h2>Tingkatan 1 - SMASy Batu Kurau (2026)</h2>
+    <form id="borangPermohonan">
+      <h3>Maklumat Pelajar</h3>
+      <label>Nama Penuh Pelajar</label>
+      <input type="text" name="nama_pelajar" required>
+
+      <label>No. Kad Pengenalan</label>
+      <input type="text" name="ic_pelajar" required>
+
+      <label>Jantina</label>
+      <select name="jantina" required>
+        <option value="">-- Pilih --</option>
+        <option value="Lelaki">Lelaki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+
+      <label>Alamat</label>
+      <textarea name="alamat" rows="3" required></textarea>
+
+      <label>Sekolah Rendah</label>
+      <input type="text" name="sekolah_rendah" required>
+
+      <label>Keputusan UPSR / Setara</label>
+      <input type="text" name="keputusan" placeholder="Contoh: 5A / 4A 1B" required>
+
+      <h3>Maklumat Ibu Bapa / Penjaga</h3>
+      <label>Nama Ibu / Penjaga</label>
+      <input type="text" name="nama_ibu" required>
+
+      <label>Pekerjaan Ibu / Penjaga</label>
+      <input type="text" name="kerja_ibu" required>
+
+      <label>No. Telefon Ibu / Penjaga</label>
+      <input type="tel" name="telefon_ibu" required>
+
+      <label>Nama Bapa / Penjaga</label>
+      <input type="text" name="nama_bapa" required>
+
+      <label>Pekerjaan Bapa / Penjaga</label>
+      <input type="text" name="kerja_bapa" required>
+
+      <label>No. Telefon Bapa / Penjaga</label>
+      <input type="tel" name="telefon_bapa" required>
+
+      <div class="note">
+        ⚠️ Bayaran yuran permohonan sebanyak <b>RM5.00</b> hendaklah dibuat pada <b>hari pendaftaran ujian kemasukan</b> di sekolah.
+      </div>
+
+      <button type="submit">Hantar Permohonan</button>
+    </form>
+    <div id="closedMsg" class="closed" style="display:none;">
+      Permohonan telah ditutup pada 28 November 2025.
+    </div>
+  </div>
+
+  <script>
+    // Tetapkan tarikh tutup
+    const tarikhTutup = new Date("2025-11-28T23:59:59");
+    const sekarang = new Date();
+    if (sekarang > tarikhTutup) {
+      document.getElementById("borangPermohonan").style.display = "none";
+      document.getElementById("closedMsg").style.display = "block";
+    }
+
+    // Contoh proses submit
+    document.getElementById("borangPermohonan").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Permohonan berjaya dihantar! Pihak sekolah akan menghubungi anda.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
